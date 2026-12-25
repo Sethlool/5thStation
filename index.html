@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>???</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- El nido no está vacío. Escucha más cerca de lo que crees. -->
+    <!-- Coordenadas: ##.#### ##### (¿que esperabas?) -->
+
+    <div class="container">
+        <div class="riddle-box">
+            <p class="riddle">
+                Yo me levanto muy temprano, casi siempre antes que tú. 
+                Lo primero que hago es estirarme, acomodarme la ropa y salir a buscar qué desayunar. 
+                No tengo manos, así que como con la boca y camino con los pies, 
+                pero cuando tengo prisa no camino, uso otra cosa que tú no tienes y llego más rápido que en carro. 
+                Trabajo todo el día afuera, me la paso de un lado a otro, de casa en casa, saludando a otros como yo. 
+                A veces me quedo platicando en un cable, como si fuera la banqueta de mi barrio. 
+                En la tarde me baño, pero no con regadera. Me baño con tierra o con agua de charco y me sacudo toda para secarme. 
+                Cuando llega la noche me regreso a mi casa. No tengo puerta con llave, mi casa es de ramitas y está arriba de un árbol. 
+                Ahí duermo con mi familia, todos pegaditos para no tener frío. 
+                No tengo celular, pero si me quieres encontrar, solo sígueme por mi voz. 
+                Yo no hablo, pero todos en el barrio saben quién soy solo por cómo canto.
+            </p>
+
+            <h2 class="question" id="questionTitle" title="">¿Quién soy?</h2>
+            <p class="secret-riddle" id="secretRiddle">Cuando el sol se esconde, el canto cambia de solista...</p>
+
+            <form id="answerForm" class="answer-form">
+                <input 
+                    type="text" 
+                    id="keyword" 
+                    name="keyword" 
+                    placeholder="Escribe la palabra clave..." 
+                    autocomplete="off"
+                    autofocus
+                >
+            </form>
+
+            <p class="fail-message" id="failMessage"></p>
+        </div>
+    </div>
+
+    <!-- Texto casi invisible -->
+    <div class="ghost-text">No mires hacia arriba.</div>
+
+    <!-- Código Morse -->
+    <div class="morse">... .. --. ..- .</div>
+
+    <script>
+        const form = document.getElementById('answerForm');
+        const input = document.getElementById('keyword');
+        const failMessage = document.getElementById('failMessage');
+        const questionTitle = document.getElementById('questionTitle');
+        const secretRiddle = document.getElementById('secretRiddle');
+
+        let attempts = 0;
+
+        // Acertijo secundario 
+        questionTitle.addEventListener('mouseenter', () => {
+            secretRiddle.style.opacity = '1';
+        });
+        questionTitle.addEventListener('mouseleave', () => {
+            secretRiddle.style.opacity = '0';
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const answer = input.value.trim().toLowerCase();
+
+            // ¿que ves?
+            if (answer === 'ave') {
+                window.location.href = 'pagina2.html';
+                return;
+            }
+
+            // Respuestas especiales
+            if (answer === 'pájaro' || answer === 'pajaro') {
+                failMessage.textContent = 'Casi... pero necesito algo más específico.';
+                failMessage.style.opacity = '1';
+            } 
+            else if (answer === 'nido') {
+                failMessage.textContent = 'Eso es donde vivo, no quién soy.';
+                failMessage.style.opacity = '1';
+            }
+            else if (answer === 'canto' || answer === 'voz') {
+                failMessage.textContent = 'Esa es mi firma, no mi nombre.';
+                failMessage.style.opacity = '1';
+            }
+            else if (answer === 'gorrión' || answer === 'gorrion') {
+                failMessage.textContent = 'UH...';
+                failMessage.style.opacity = '1';
+            }
+            else {
+                attempts++;
+                failMessage.style.opacity = '0';
+
+                if (attempts >= 3) {
+                    failMessage.textContent = 'Las voces fuera de tu ventana saben más de lo que crees...';
+                    failMessage.style.opacity = '1';
+                }
+            }
+
+            input.value = '';
+            input.classList.add('error');
+            setTimeout(() => {
+                input.classList.remove('error');
+            }, 400);
+        });
+    </script>
+</body>
+</html>

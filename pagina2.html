@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>???</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .next-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ff0000;
+            text-align: center;
+            letter-spacing: 6px;
+            text-shadow: 
+                0 0 12px rgba(255, 0, 0, 0.8),
+                0 0 30px rgba(255, 0, 0, 0.4);
+            animation: pulse 2.5s infinite alternate;
+            cursor: default;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.85; text-shadow: 0 0 10px rgba(255, 0, 0, 0.6); }
+            100% { opacity: 1; text-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 40px rgba(255, 0, 0, 0.4); }
+        }
+
+        .ghost-text-2 {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            font-size: 0.7rem;
+            color: #1a0505;
+            letter-spacing: 1px;
+        }
+
+        .morse-2 {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            font-size: 0.75rem;
+            color: #330808;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Esta no es la última puerta. Solo es la primera pregunta. -->
+    <!-- El que canta de noche no siempre es el mismo que canta de día. -->
+
+    <div class="next-text">¿Cuál de todas?</div>
+
+    <div class="ghost-text-2">Hay más de una respuesta correcta</div>
+    <div class="morse-2">-.-. --- -. - .. -. ..- .- </div>
+</body>
+</html>
