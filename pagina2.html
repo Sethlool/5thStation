@@ -6,58 +6,107 @@
     <title>???</title>
     <link rel="stylesheet" href="styles.css">
     <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
+        body { display:flex; justify-content:center; align-items:center; min-height:100vh; overflow-x:hidden; }
+        .wrap { max-width:740px; width:100%; padding:20px; text-align:center; position:relative; z-index:2; }
+        .next-text { font-family:'Orbitron',sans-serif; font-size:2.8rem; font-weight:700; color:#ff0000; letter-spacing:6px; text-shadow:0 0 12px rgba(255,0,0,.8),0 0 30px rgba(255,0,0,.4); animation:pulse 2.5s infinite alternate; position:relative; }
+        @keyframes pulse { 0%{opacity:.85} 100%{opacity:1} }
 
-        .next-text {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.8rem;
-            font-weight: 700;
-            color: #ff0000;
-            text-align: center;
-            letter-spacing: 6px;
-            text-shadow: 
-                0 0 12px rgba(255, 0, 0, 0.8),
-                0 0 30px rgba(255, 0, 0, 0.4);
-            animation: pulse 2.5s infinite alternate;
-            cursor: default;
-        }
+        /* GLITCH */
+        .glitch::before, .glitch::after { content:attr(data-text); position:absolute; left:0; top:0; width:100%; overflow:hidden; }
+        .glitch::before { color:#00ffff; z-index:-1; animation:glitch1 2.8s infinite linear alternate-reverse; }
+        .glitch::after { color:#ff00ff; z-index:-2; animation:glitch2 2.2s infinite linear alternate-reverse; }
+        @keyframes glitch1 { 0%,92%{transform:translate(0);opacity:0} 93%{transform:translate(-4px,2px);opacity:.8} 96%{transform:translate(4px,-2px);opacity:.8} 100%{transform:translate(0);opacity:0} }
+        @keyframes glitch2 { 0%,90%{transform:translate(0);opacity:0} 91%{transform:translate(4px,-1px);opacity:.7} 95%{transform:translate(-4px,1px);opacity:.7} 100%{transform:translate(0);opacity:0} }
+        body.glitching { animation:screenGlitch .18s steps(2) 3; }
+        @keyframes screenGlitch { 0%{transform:translate(0)} 25%{transform:translate(-6px,3px) skewX(2deg); filter:hue-rotate(90deg)} 50%{transform:translate(6px,-3px)} 75%{transform:translate(-3px,0) skewX(-3deg); filter:invert(.1)} 100%{transform:translate(0)} }
 
-        @keyframes pulse {
-            0% { opacity: 0.85; text-shadow: 0 0 10px rgba(255, 0, 0, 0.6); }
-            100% { opacity: 1; text-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 40px rgba(255, 0, 0, 0.4); }
-        }
+        .info-box { margin-top:45px; background:rgba(10,0,0,.9); border:1px solid #ff1a1a; box-shadow:0 0 15px rgba(255,0,0,.25), inset 0 0 30px rgba(255,0,0,.05); padding:32px 28px; text-align:justify; line-height:1.8; font-size:1rem; color:#ff3333; }
+        .info-box:hover { box-shadow:0 0 22px rgba(255,0,0,.45); }
+        .secret-hover { color:#550000; transition:.3s; cursor:help; }
+        .secret-hover:hover { color:#ff5555; }
 
-        .ghost-text-2 {
-            position: fixed;
-            bottom: 18px;
-            left: 18px;
-            font-size: 0.7rem;
-            color: #1a0505;
-            letter-spacing: 1px;
-        }
-
-        .morse-2 {
-            position: fixed;
-            bottom: 18px;
-            right: 18px;
-            font-size: 0.75rem;
-            color: #330808;
-            letter-spacing: 3px;
-        }
+        #secretBtn { margin-top:35px; background:#0a0000; border:1px solid #ff1a1a; color:#ff3333; font-family:'Share Tech Mono',monospace; padding:13px 28px; letter-spacing:3px; cursor:pointer; text-transform:uppercase; }
+        #secretBtn:hover { box-shadow:0 0 18px rgba(255,0,0,.5); background:#160000; }
+        #secretText { margin-top:18px; min-height:24px; color:#ff5555; letter-spacing:2px; opacity:0; transition:opacity .6s; }
+        .ghost-text-2 { position:fixed; bottom:18px; left:18px; font-size:.7rem; color:#1a0505; letter-spacing:1px; }
+        .ghost-text-3 { position:fixed; top:18px; right:18px; font-size:.7rem; color:#1a0505; letter-spacing:1px; }
+        .morse-2 { position:fixed; bottom:18px; right:18px; font-size:.75rem; color:#330808; letter-spacing:3px; }
+        @media(max-width:600px){ .next-text{font-size:1.9rem; letter-spacing:3px} }
     </style>
 </head>
 <body>
-    <!-- Esta no es la última puerta. Solo es la primera pregunta. -->
+    <!-- Esta no es la última. -->
     <!-- El que canta de noche no siempre es el mismo que canta de día. -->
+    <!-- Pista: no todas cantan. -->
+    <!-- 7 / 21 / 1 / 18 / 4 / 1 -->
+    <!-- Si llegaste hasta aquí sin anotar, ya perdiste. -->
 
-    <div class="next-text">¿Cuál de todas?</div>
+    <div class="wrap">
+        <div class="next-text glitch" data-text="¿Cuál de todas?">¿Cuál de todas?</div>
+
+        <div class="info-box">
+            Anoten todo lo que han aprendido antes de llegar, discutan, debatan, descarten... Cada teoría, cada sugerencia, cada queja, será vista por nosotros. Tu, si, tu, si estas leyendo esto, ¿Qué es lo que has aprendido realmente con todo esto?
+            <br><br>
+            <span class="secret-hover">No estas obligadx a seguir con esto si tu mente no es lo suficientemente capaz.</span>
+        </div>
+
+        <button id="secretBtn">Continuar</button>
+        <p id="secretText">Revisa en otro momento</p>
+    </div>
 
     <div class="ghost-text-2">Hay más de una respuesta correcta</div>
-    <div class="morse-2">-.-. --- -. - .. -. ..- .- </div>
+    <div class="ghost-text-3">no todas tienen alas visibles</div>
+    <div class="morse-2" title="...">-.-. --- -. - .. -. ..- .-</div>
+    <!-- morse 2: -. --- / -- .. .-. . ... / .- - .-. .- ... = NO MIRES ATRAS -->
+
+    <script>
+        // Glitch 
+        setInterval(() => {
+            if (Math.random() > 0.55) {
+                document.body.classList.add('glitching');
+                setTimeout(() => document.body.classList.remove('glitching'), 550);
+            }
+        }, 4000);
+
+        // Botón
+        let clicks = 0;
+        document.getElementById('secretBtn').addEventListener('click', () => {
+            clicks++;
+            const t = document.getElementById('secretText');
+            t.style.opacity = '1';
+            if (clicks === 3) t.textContent = 'Revisa en otro momento... te dije.';
+            if (clicks >= 5) t.textContent = '¿Por qué sigues apretando?';
+            document.body.classList.add('glitching');
+            setTimeout(() => document.body.classList.remove('glitching'), 550);
+        });
+
+        // Canto de ave bajito 
+        let audioStarted = false;
+        document.addEventListener('click', () => {
+            if (audioStarted) return;
+            audioStarted = true;
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            function chirp() {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                const now = ctx.currentTime;
+                const base = 2800 + Math.random() * 1200;
+                osc.frequency.setValueAtTime(base, now);
+                osc.frequency.exponentialRampToValueAtTime(base * 1.4, now + 0.08);
+                osc.frequency.exponentialRampToValueAtTime(base * 0.9, now + 0.16);
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.015, now + 0.03); // volumen MUY bajo
+                gain.gain.linearRampToValueAtTime(0, now + 0.18);
+                osc.connect(gain).connect(ctx.destination);
+                osc.start(now); osc.stop(now + 0.2);
+                setTimeout(chirp, 1800 + Math.random() * 4500); // 
+            }
+            chirp();
+        }, { once: false });
+
+        
+        console.log('%c ¿Cuantos doctores puedes contar?.', 'color:red; font-size:14px');
+    </script>
 </body>
 </html>
