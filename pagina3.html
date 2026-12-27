@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>???</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+    body { display:block; padding:40px 28px 70px; }
+    .titulo { text-align:center; font-family:'Orbitron',sans-serif; font-size:2.4rem; letter-spacing:6px; color:#ff0000; text-shadow:0 0 14px rgba(255,0,0,.8); margin-bottom:12px; }
+    .intro { text-align:center; color:#aa2222; letter-spacing:2px; margin-bottom:38px; font-size:.9rem; }
+
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:1400px; margin:0 auto; }
+    .card { background:rgba(10,0,0,.92); border:1px solid #ff1a1a; box-shadow:0 0 15px rgba(255,0,0,.22), inset 0 0 30px rgba(255,0,0,.05); padding:30px 28px; min-height:320px; }
+    .card:hover { box-shadow:0 0 24px rgba(255,0,0,.45); }
+    .card.ancha { grid-column:1 / -1; min-height:260px; }
+    .num { color:#550000; letter-spacing:4px; font-size:.8rem; margin-bottom:10px; }
+    .card h2 { font-family:'Orbitron',sans-serif; color:#ff0000; font-size:1.5rem; letter-spacing:3px; margin-bottom:20px; text-shadow:0 0 10px rgba(255,0,0,.6); }
+    .card p { color:#ff3333; line-height:1.85; text-align:justify; font-size:1rem; }
+    .oculto { color:#2a0505; transition:.3s; }
+    .oculto:hover { color:#ff5555; }
+
+    .volver { display:block; width:max-content; margin:42px auto 0; background:#0a0000; border:1px solid #ff1a1a; color:#ff3333; padding:13px 28px; letter-spacing:3px; text-decoration:none; text-transform:uppercase; font-family:'Share Tech Mono',monospace; }
+    .volver:hover { box-shadow:0 0 18px rgba(255,0,0,.5); }
+    .ghost { position:fixed; bottom:16px; left:18px; font-size:.7rem; color:#1a0505; }
+    .morse { position:fixed; bottom:16px; right:18px; font-size:.75rem; color:#330808; letter-spacing:3px; }
+
+    body.glitching { animation:screenGlitch .18s steps(2) 3; }
+    @keyframes screenGlitch { 0%{transform:translate(0)} 25%{transform:translate(-5px,2px) skewX(2deg)} 50%{transform:translate(5px,-2px)} 75%{transform:translate(-3px,0)} 100%{transform:translate(0)} }
+
+    @media(max-width:800px){
+        .grid { grid-template-columns:1fr; }
+        .card.ancha { grid-column:auto; }
+        .titulo { font-size:1.7rem; letter-spacing:3px; }
+        body { padding:28px 16px 60px; }
+    }
+</style>
+</head>
+<body>
+    <!-- Esperemos que encuentren lo suficiente para avanzar rapido. -->
+    <!-- Esta información esta escondida del host, el espacio de aqui esta hecho para ustedes pero no especificamente para que escriban aqui, sean profesionales y no revelen lo que se publicara aquí, podran escuchar y llevarselo todo. -->
+
+    <h1 class="titulo">02/01</h1>
+    <p class="intro">Espero que esto les ayude.</p>
+
+    <main class="grid">
+        <section class="card">
+            <div class="num">01 / ¿?</div>
+            <h2>Primero Acto</h2>
+            <p>Quisque sed nulla turpis. Sed quis vehicula lacus, vitae laoreet nisi. Pellentesque facilisis augue vitae felis interdum, et tincidunt nisi semper. Aliquam a cursus metus. Ut non metus eu nibh tempor aliquet. Etiam fringilla arcu pellentesque enim finibus suscipit. In tempor, sapien vitae imperdiet tempor, eros tortor tristique tortor, id sodales erat odio sit amet diam. Donec lacinia, orci ut dignissim pulvinar, tortor massa ullamcorper ante, id volutpat tortor elit vel lacus. Morbi interdum rhoncus bibendum. Donec ac leo rutrum, porttitor ante nec, tincidunt lectus. Phasellus lobortis commodo lobortis.</p>
+        </section>
+
+        <section class="card">
+            <div class="num">02 / ¿?</div>
+            <h2>Segundo Acto</h2>
+            <p>Morbi dignissim ullamcorper elit, non elementum nulla aliquam in. Aliquam cursus orci ut pellentesque placerat. Pellentesque nunc felis, aliquam id est nec, volutpat vehicula tortor. Suspendisse potenti. Pellentesque fringilla, metus et gravida facilisis, velit elit tempor arcu, nec laoreet lorem nunc eu lectus. Morbi pellentesque at nisi vel congue.</p>
+        </section>
+
+        <section class="card">
+            <div class="num">03 / ¿?</div>
+            <h2>Tercer Acto</h2>
+            <p>Sed finibus scelerisque finibus. Phasellus posuere enim vitae ex varius condimentum. Nam turpis sem, venenatis eget metus ut, interdum pellentesque ligula. Sed quis vehicula lectus. Phasellus convallis interdum sapien, vel sodales metus venenatis ac. Etiam porta at sem sit amet volutpat. Sed pretium metus nec ex tempus dignissim. Maecenas feugiat augue ac dolor efficitur blandit. Sed pellentesque felis tellus, eget feugiat lectus pretium scelerisque. Cras eu libero ac magna tincidunt placerat sed id mi. Sed dictum diam ac ipsum ornare, et hendrerit erat tristique. Vestibulum interdum ante elit, vitae porttitor turpis mollis vel. Donec lorem nisl, pretium eu ultrices ac, tempor vitae elit. Quisque eget faucibus ante. <span class="oculto">.................</span></p>
+        </section>
+
+        <section class="card">
+            <div class="num">04 / ¿?</div>
+            <h2>Cuarto Acto</h2>
+            <p>Duis ultrices aliquet lacus et consequat. Pellentesque venenatis mauris nec nulla cursus sodales. In sit amet eros at ex consequat euismod. Fusce pretium massa mi, in imperdiet nisi tincidunt quis. Phasellus metus est, tempus ut ornare id, porta non ante. Aliquam rhoncus eu dolor ut auctor. In hac habitasse platea dictumst. In urna risus, convallis auctor semper at, rutrum a massa.</p>
+        </section>
+
+        <section class="card ancha">
+            <div class="num">05 / ¿?</div>
+            <h2>Quinto Acto</h2>
+            <p>Curabitur ut cursus nibh. Nulla non arcu nec mauris auctor facilisis. Etiam convallis, lacus vel lacinia vehicula, erat risus lacinia turpis, eu rutrum eros justo id eros. Praesent sed porta erat, vitae tincidunt dolor. Etiam iaculis convallis mattis. Sed id libero et metus scelerisque commodo at sit amet nisi. Quisque eleifend faucibus efficitur. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Vivamus scelerisque elit nunc, id lacinia tellus ultrices non.</p>
+        </section>
+    </main>
+
+    <a class="volver" href="pagina2.html">Regresar</a>
+
+    <div class="ghost">Los primeros estan cerca del</div>
+    <div class="morse">... . --. ..- -. -.. --- / .--. . -.-. .- -.. ---</div>
+    <!-- Solo podre revelar la información nescesaria cuando cada acto haya sido completado. -->
+
+    <script>
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                document.body.classList.add('glitching');
+                setTimeout(() => document.body.classList.remove('glitching'), 550);
+            }
+        }, 6000);
+        console.log('%cEncuentren la forma de entrar y buscarlos.', 'color:red; font-size:14px');
+    </script>
+</body>
+</html>
