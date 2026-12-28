@@ -1,38 +1,52 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>???</title>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        body { display:flex; justify-content:center; align-items:center; min-height:100vh; overflow-x:hidden; }
-        .wrap { max-width:740px; width:100%; padding:20px; text-align:center; position:relative; z-index:2; }
-        .next-text { font-family:'Orbitron',sans-serif; font-size:2.8rem; font-weight:700; color:#ff0000; letter-spacing:6px; text-shadow:0 0 12px rgba(255,0,0,.8),0 0 30px rgba(255,0,0,.4); animation:pulse 2.5s infinite alternate; position:relative; }
-        @keyframes pulse { 0%{opacity:.85} 100%{opacity:1} }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>???</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+    body { display:flex; justify-content:center; align-items:center; min-height:100vh; overflow-x:hidden; padding:40px 16px; }
+    .wrap { max-width:760px; width:100%; padding:20px; text-align:center; position:relative; z-index:2; }
+    .next-text { font-family:'Orbitron',sans-serif; font-size:2.8rem; font-weight:700; color:#ff0000; letter-spacing:6px; text-shadow:0 0 12px rgba(255,0,0,.8),0 0 30px rgba(255,0,0,.4); animation:pulse 2.5s infinite alternate; position:relative; }
+    @keyframes pulse { 0%{opacity:.85} 100%{opacity:1} }
 
-        
-        .glitch::before, .glitch::after { content:attr(data-text); position:absolute; left:0; top:0; width:100%; overflow:hidden; }
-        .glitch::before { color:#00ffff; z-index:-1; animation:glitch1 2.8s infinite linear alternate-reverse; }
-        .glitch::after { color:#ff00ff; z-index:-2; animation:glitch2 2.2s infinite linear alternate-reverse; }
-        @keyframes glitch1 { 0%,92%{transform:translate(0);opacity:0} 93%{transform:translate(-4px,2px);opacity:.8} 96%{transform:translate(4px,-2px);opacity:.8} 100%{transform:translate(0);opacity:0} }
-        @keyframes glitch2 { 0%,90%{transform:translate(0);opacity:0} 91%{transform:translate(4px,-1px);opacity:.7} 95%{transform:translate(-4px,1px);opacity:.7} 100%{transform:translate(0);opacity:0} }
-        body.glitching { animation:screenGlitch .18s steps(2) 3; }
-        @keyframes screenGlitch { 0%{transform:translate(0)} 25%{transform:translate(-6px,3px) skewX(2deg); filter:hue-rotate(90deg)} 50%{transform:translate(6px,-3px)} 75%{transform:translate(-3px,0) skewX(-3deg); filter:invert(.1)} 100%{transform:translate(0)} }
+    .glitch::before, .glitch::after { content:attr(data-text); position:absolute; left:0; top:0; width:100%; overflow:hidden; }
+    .glitch::before { color:#00ffff; z-index:-1; animation:glitch1 2.8s infinite linear alternate-reverse; }
+    .glitch::after { color:#ff00ff; z-index:-2; animation:glitch2 2.2s infinite linear alternate-reverse; }
+    @keyframes glitch1 { 0%,92%{transform:translate(0);opacity:0} 93%{transform:translate(-4px,2px);opacity:.8} 96%{transform:translate(4px,-2px);opacity:.8} 100%{transform:translate(0);opacity:0} }
+    @keyframes glitch2 { 0%,90%{transform:translate(0);opacity:0} 91%{transform:translate(4px,-1px);opacity:.7} 95%{transform:translate(-4px,1px);opacity:.7} 100%{transform:translate(0);opacity:0} }
+    body.glitching { animation:screenGlitch .18s steps(2) 3; }
+    @keyframes screenGlitch { 0%{transform:translate(0)} 25%{transform:translate(-6px,3px) skewX(2deg); filter:hue-rotate(90deg)} 50%{transform:translate(6px,-3px)} 75%{transform:translate(-3px,0) skewX(-3deg); filter:invert(.1)} 100%{transform:translate(0)} }
 
-        .info-box { margin-top:45px; background:rgba(10,0,0,.9); border:1px solid #ff1a1a; box-shadow:0 0 15px rgba(255,0,0,.25), inset 0 0 30px rgba(255,0,0,.05); padding:32px 28px; text-align:justify; line-height:1.8; font-size:1rem; color:#ff3333; }
-        .info-box:hover { box-shadow:0 0 22px rgba(255,0,0,.45); }
-        .secret-hover { color:#550000; transition:.3s; cursor:help; }
-        .secret-hover:hover { color:#ff5555; }
+    .info-box { margin-top:30px; background:rgba(10,0,0,.9); border:1px solid #ff1a1a; box-shadow:0 0 15px rgba(255,0,0,.25), inset 0 0 30px rgba(255,0,0,.05); padding:28px; text-align:justify; line-height:1.8; font-size:1rem; color:#ff3333; }
 
-        #secretBtn { margin-top:35px; background:#0a0000; border:1px solid #ff1a1a; color:#ff3333; font-family:'Share Tech Mono',monospace; padding:13px 28px; letter-spacing:3px; cursor:pointer; text-transform:uppercase; }
-        #secretBtn:hover { box-shadow:0 0 18px rgba(255,0,0,.5); background:#160000; }
-        #secretText { margin-top:18px; min-height:24px; color:#ff5555; letter-spacing:2px; opacity:0; transition:opacity .6s; }
-        .ghost-text-2 { position:fixed; bottom:18px; left:18px; font-size:.7rem; color:#1a0505; letter-spacing:1px; }
-        .ghost-text-3 { position:fixed; top:18px; right:18px; font-size:.7rem; color:#1a0505; letter-spacing:1px; }
-        .morse-2 { position:fixed; bottom:18px; right:18px; font-size:.75rem; color:#330808; letter-spacing:3px; }
-        @media(max-width:600px){ .next-text{font-size:1.9rem; letter-spacing:3px} }
-    </style>
+    /* INPUT CUERVO */
+    .respuesta-box { margin-top:30px; }
+    #cuervoInput { width:100%; max-width:360px; background:#0a0000; border:1px solid #ff1a1a; color:#ff3333; font-family:'Share Tech Mono',monospace; font-size:1.15rem; padding:13px 18px; text-align:center; outline:none; letter-spacing:2px; text-transform:uppercase; }
+    #cuervoInput::placeholder { color:#661111; }
+    #cuervoInput:focus { box-shadow:0 0 18px rgba(255,0,0,.45); background:#120000; }
+    #cuervoInput.error { animation:shake .35s; border-color:#ff4444; box-shadow:0 0 20px rgba(255,50,50,.6); }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 50%{transform:translateX(4px)} 75%{transform:translateX(-2px)} }
+    #failMsg { margin-top:14px; min-height:24px; color:#ff5555; letter-spacing:1px; opacity:0; transition:.4s; }
+    .hint { margin-top:8px; font-size:.75rem; color:#550000; letter-spacing:1px; }
+
+    /* FRAGMENTO ESCONDIDO */
+    #fragmento { display:none; margin-top:38px; text-align:left; background:rgba(5,0,0,.95); border:1px solid #ff1a1a; box-shadow:0 0 22px rgba(255,0,0,.35); padding:34px 30px; animation:aparece 1s ease; }
+    @keyframes aparece { from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:translateY(0)} }
+    #fragmento h3 { text-align:center; font-family:'Orbitron',sans-serif; color:#ff0000; letter-spacing:4px; font-size:1rem; margin-bottom:24px; }
+    #fragmento p { color:#ffb3b3; line-height:1.95; text-align:justify; font-size:.98rem; margin-bottom:16px; font-style:italic; }
+    #fragmento .firma { text-align:right; color:#661111; font-style:normal; letter-spacing:2px; font-size:.8rem; margin-top:26px; }
+
+    #secretBtn { display:none; margin:32px auto 0; background:#0a0000; border:1px solid #ff1a1a; color:#ff3333; font-family:'Share Tech Mono',monospace; padding:13px 28px; letter-spacing:3px; cursor:pointer; text-transform:uppercase; }
+    #secretBtn:hover { box-shadow:0 0 18px rgba(255,0,0,.5); background:#160000; }
+    #secretText { margin-top:14px; min-height:24px; color:#ff5555; letter-spacing:2px; opacity:0; transition:opacity .6s; }
+
+    .ghost-text-2 { position:fixed; bottom:18px; left:18px; font-size:.7rem; color:#1a0505; letter-spacing:1px; }
+    .ghost-text-3 { position:fixed; top:18px; right:18px; font-size:.7rem; color:#1a0505; letter-spacing:1px; }
+    .morse-2 { position:fixed; bottom:18px; right:18px; font-size:.75rem; color:#330808; letter-spacing:3px; }
+    @media(max-width:600px){ .next-text{font-size:1.9rem; letter-spacing:3px} #fragmento{padding:24px 18px} }
+</style>
 </head>
 <body>
     
@@ -41,22 +55,102 @@
         <div class="next-text glitch" data-text="¿Cuál de todas?">¿Cuál de todas?</div>
 
         <div class="info-box">
-            Anoten todo lo que han aprendido antes de llegar, discutan, debatan, descarten... Cada teoría, cada sugerencia, cada queja, será vista por nosotros. Tu, si, tu, si estas leyendo esto, ¿Qué es lo que has aprendido realmente con todo esto?
-            <br><br>
-            <span class="secret-hover">No estas obligadx a seguir con esto si tu mente no es lo suficientemente capaz.</span>
+            Anoten todo lo que han aprendido antes de llegar, discutan, debatan, descarten... Cada teoría, cada sugerencia, cada queja, será vista por nosotros. Tú, sí, tú, si estás leyendo esto, ¿qué es lo que has aprendido realmente con todo esto?
         </div>
 
-        <button id="secretBtn" onclick="irAPagina3()">Continuar</button>
+        
+        <form id="cuervoForm" class="respuesta-box">
+            <input type="text" id="cuervoInput" placeholder="Escribe la respuesta..." autocomplete="off">
+            <p class="hint">una sola palabra</p>
+        </form>
+        <p id="failMsg"></p>
+
+        
+        <div id="fragmento">
+            <h3>TESTIMONIO RECUPERADO</h3>
+
+            <p>Se supone que había salido a caminar por el bosque detrás de la casa y nunca volvió. Buscamos durante semanas. Toda la ciudad lo hizo. No encontraron ni una huella, ni alguna de sus plumas, nada. Al final lo declararon desaparecido y la gente empezó a hablar de que tal vez se había ido por su cuenta, luego de haber tenido conflictos con dicha Ave.</p>
+
+            <p>No estaba enterada al completo de eso, solo estaba al tanto de que había pedido un favor para poder tener una vivienda digna y una vida económica estable en esta ciudad. Pero nunca me dijo en qué consistía dicho trato.</p>
+
+            <p>Pero lejos de eso, me negaba a creer que estaba desaparecido. Pensaba lo peor. Pero ni siquiera con eso, algo no me daba dormir por las noches. ¿Estaba pagando algún karma? Yo escuchaba su voz desde afuera. Todas las noches desde que se fue, sin falta. Me llamaba por mi nombre, me pedía que abriera la puerta, me decía que tenía frío o que se había perdido entre los árboles y que había vuelto. Era exactamente su voz. El tono, la forma de arrastrar las palabras, hasta ese leve resfriado que siempre le daba en invierno. Pero cuando salía con la linterna y gritaba su nombre, no había nadie. Nunca había nadie.</p>
+
+            <p>Una de esas noches la voz vino desde el patio trasero. Salí y entonces lo vi. Era un cuervo enorme, posado en la rama de uno de los árboles por donde caminó la última vez que lo vi. Me miró de lado y, sin moverse, empezó a hablar con la voz de él. Me pedía que le abriera, que no lo dejara solo y que ya no aguantaba más el frío.</p>
+
+            <p>Lo que me dejó sin aire fue cuando repitió algo que solo él y yo sabíamos. Algo que él me había dicho en nuestros momentos más íntimos, más privados, algo que nadie más podía conocer. Pero el cuervo lo dijo con la misma entonación, con la misma pausa.</p>
+
+            <p>Me quedé hecha hielo desde mi ventana. Mis manos temblaron hasta que, en un intento de desmayo, casi caí hacia el suelo, desviando mis ojos de aquella horrible escena. Quería llamar a la policía, terminar con todo. Pero algo me dijo que diera un último vistazo. Me arrepiento.</p>
+
+            <p>El ave había desaparecido. En su lugar, solo había un cuerpo humanoide parado bajo el mismo árbol donde el ave posaba, mirando fijamente hacia mi ventana, con una sonrisa que transmitía cualquier cosa menos amabilidad. No había ni una pizca de humano en esa cosa. Con eso fue el colmo, caí desmayada segundos después de verlo, sintiendo por último el impacto de mi cráneo contra el duro suelo de mi cuarto.</p>
+
+            <p>Cuando desperté era tarde, pero sentía mi cuerpo helado. Me sentía enferma. Ver, escuchar todo eso, sentir la mínima pizca de esperanza de que él estuviera vivo, se sintió como si me robaran parte de mi alma. No solo se llevó a él, se llevó parte de mi corazón.</p>
+
+            <div class="firma">— FIN DEL TESTIMONIO —</div>
+        </div>
+
+        <button id="secretBtn">Continuar</button>
         <p id="secretText">Revisa en otro momento</p>
     </div>
 
-    <div class="ghost-text-2">Hay más de una respuesta correcta</div>
-    <div class="ghost-text-3">no todas tienen alas visibles</div>
+    <div class="ghost-text-2">Solo es uno de los cinco</div>
+    <div class="ghost-text-3">texto eliminado</div>
     <div class="morse-2" title="...">-.-. --- -. - .. -. ..- .-</div>
     
 
     <script>
-         
+        const form = document.getElementById('cuervoForm');
+        const input = document.getElementById('cuervoInput');
+        const failMsg = document.getElementById('failMsg');
+        const fragmento = document.getElementById('fragmento');
+        const btn = document.getElementById('secretBtn');
+        let intentos = 0;
+
+        function normalizar(txt){
+            return txt.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+            const r = normalizar(input.value);
+
+            if(r === 'cuervo'){
+                fragmento.style.display = 'block';
+                btn.style.display = 'block';
+                failMsg.style.opacity = '0';
+                document.body.classList.add('glitching');
+                setTimeout(()=>document.body.classList.remove('glitching'), 550);
+                fragmento.scrollIntoView({ behavior:'smooth', block:'start' });
+                input.disabled = true;
+                input.value = 'CUERVO';
+                return;
+            }
+
+            intentos++;
+            input.classList.add('error');
+            setTimeout(()=>input.classList.remove('error'), 400);
+            failMsg.style.opacity = '1';
+            if(r === 'buho' || r === 'búho') failMsg.textContent = 'Lindo. Pero no es él.';
+            else if(r === 'gorrion') failMsg.textContent = '¿?.';
+            else if(r === 'paloma') failMsg.textContent = 'No????.';
+            else if(intentos >= 3) failMsg.textContent = '¿Tengo que repetirlo?';
+            else failMsg.textContent = 'Intenta de nuevo.';
+            input.value = '';
+        });
+
+        
+        let clicks = 0;
+        btn.addEventListener('click', () => {
+            clicks++;
+            const t = document.getElementById('secretText');
+            t.style.opacity = '1';
+            document.body.classList.add('glitching');
+            setTimeout(()=>{
+                document.body.classList.remove('glitching');
+                window.location.href = 'pagina3.html';
+            }, 900);
+        });
+
+        
         setInterval(() => {
             if (Math.random() > 0.55) {
                 document.body.classList.add('glitching');
@@ -65,18 +159,6 @@
         }, 4000);
 
         
-        let clicks = 0;
-        document.getElementById('secretBtn').addEventListener('click', () => {
-            clicks++;
-            const t = document.getElementById('secretText');
-            t.style.opacity = '1';
-            if (clicks === 3) t.textContent = 'Revisa en otro momento... te dije.';
-            if (clicks >= 5) t.textContent = '¿Por qué sigues apretando?';
-            document.body.classList.add('glitching');
-            setTimeout(() => document.body.classList.remove('glitching'), 550);
-        });
-
-         
         let audioStarted = false;
         document.addEventListener('click', () => {
             if (audioStarted) return;
@@ -92,24 +174,16 @@
                 osc.frequency.exponentialRampToValueAtTime(base * 1.4, now + 0.08);
                 osc.frequency.exponentialRampToValueAtTime(base * 0.9, now + 0.16);
                 gain.gain.setValueAtTime(0, now);
-                gain.gain.linearRampToValueAtTime(0.015, now + 0.03); // 
+                gain.gain.linearRampToValueAtTime(0.015, now + 0.03);
                 gain.gain.linearRampToValueAtTime(0, now + 0.18);
                 osc.connect(gain).connect(ctx.destination);
                 osc.start(now); osc.stop(now + 0.2);
-                setTimeout(chirp, 1800 + Math.random() * 4500); // 
+                setTimeout(chirp, 1800 + Math.random() * 4500);
             }
             chirp();
-        }, { once: false });
+        });
 
-        
-        console.log('%c ¿Cuantos doctores puedes contar?.', 'color:red; font-size:14px');
-        function irAPagina3() {
-    document.body.classList.add('glitching');
-    document.getElementById('secretText').style.opacity = '1';
-    setTimeout(() => {
-        window.location.href = 'pagina3.html';
-    }, 900);
-}
+        console.log('%c¿Cuantos hibridos pueden contar?.', 'color:red; font-size:14px');
     </script>
 </body>
 </html>
