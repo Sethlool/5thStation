@@ -21,22 +21,21 @@
 
     .info-box { margin-top:30px; background:rgba(10,0,0,.9); border:1px solid #ff1a1a; box-shadow:0 0 15px rgba(255,0,0,.25), inset 0 0 30px rgba(255,0,0,.05); padding:28px; text-align:justify; line-height:1.8; font-size:1rem; color:#ff3333; }
 
-    /* INPUT CUERVO */
     .respuesta-box { margin-top:30px; }
     #cuervoInput { width:100%; max-width:360px; background:#0a0000; border:1px solid #ff1a1a; color:#ff3333; font-family:'Share Tech Mono',monospace; font-size:1.15rem; padding:13px 18px; text-align:center; outline:none; letter-spacing:2px; text-transform:uppercase; }
-    #cuervoInput::placeholder { color:#661111; }
+    #cuervoInput::placeholder { color:#661111; text-transform:none; letter-spacing:1px; }
     #cuervoInput:focus { box-shadow:0 0 18px rgba(255,0,0,.45); background:#120000; }
     #cuervoInput.error { animation:shake .35s; border-color:#ff4444; box-shadow:0 0 20px rgba(255,50,50,.6); }
     @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 50%{transform:translateX(4px)} 75%{transform:translateX(-2px)} }
     #failMsg { margin-top:14px; min-height:24px; color:#ff5555; letter-spacing:1px; opacity:0; transition:.4s; }
     .hint { margin-top:8px; font-size:.75rem; color:#550000; letter-spacing:1px; }
+    #contador { margin-top:6px; font-size:.7rem; color:#440000; letter-spacing:3px; }
 
-    /* FRAGMENTO ESCONDIDO */
-    #fragmento { display:none; margin-top:38px; text-align:left; background:rgba(5,0,0,.95); border:1px solid #ff1a1a; box-shadow:0 0 22px rgba(255,0,0,.35); padding:34px 30px; animation:aparece 1s ease; }
+    .fragmento { display:none; margin-top:38px; text-align:left; background:rgba(5,0,0,.95); border:1px solid #ff1a1a; box-shadow:0 0 22px rgba(255,0,0,.35); padding:34px 30px; animation:aparece 1s ease; }
     @keyframes aparece { from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:translateY(0)} }
-    #fragmento h3 { text-align:center; font-family:'Orbitron',sans-serif; color:#ff0000; letter-spacing:4px; font-size:1rem; margin-bottom:24px; }
-    #fragmento p { color:#ffb3b3; line-height:1.95; text-align:justify; font-size:.98rem; margin-bottom:16px; font-style:italic; }
-    #fragmento .firma { text-align:right; color:#661111; font-style:normal; letter-spacing:2px; font-size:.8rem; margin-top:26px; }
+    .fragmento h3 { text-align:center; font-family:'Orbitron',sans-serif; color:#ff0000; letter-spacing:4px; font-size:1rem; margin-bottom:24px; }
+    .fragmento p { color:#ffb3b3; line-height:1.95; text-align:justify; font-size:.98rem; margin-bottom:16px; font-style:italic; }
+    .fragmento .firma { text-align:right; color:#661111; font-style:normal; letter-spacing:2px; font-size:.8rem; margin-top:26px; }
 
     #secretBtn { display:none; margin:32px auto 0; background:#0a0000; border:1px solid #ff1a1a; color:#ff3333; font-family:'Share Tech Mono',monospace; padding:13px 28px; letter-spacing:3px; cursor:pointer; text-transform:uppercase; }
     #secretBtn:hover { box-shadow:0 0 18px rgba(255,0,0,.5); background:#160000; }
@@ -45,46 +44,46 @@
     .ghost-text-2 { position:fixed; bottom:18px; left:18px; font-size:.7rem; color:#1a0505; letter-spacing:1px; }
     .ghost-text-3 { position:fixed; top:18px; right:18px; font-size:.7rem; color:#1a0505; letter-spacing:1px; }
     .morse-2 { position:fixed; bottom:18px; right:18px; font-size:.75rem; color:#330808; letter-spacing:3px; }
-    @media(max-width:600px){ .next-text{font-size:1.9rem; letter-spacing:3px} #fragmento{padding:24px 18px} }
+    @media(max-width:600px){ .next-text{font-size:1.9rem; letter-spacing:3px} .fragmento{padding:24px 18px} }
 </style>
 </head>
 <body>
     
-
     <div class="wrap">
-        <div class="next-text glitch" data-text="¿Cuál de todas?">¿Cuál de todas?</div>
+        <div class="next-text glitch" data-text="Conocenos">Conocenos</div>
 
         <div class="info-box">
-            Anoten todo lo que han aprendido antes de llegar, discutan, debatan, descarten... Cada teoría, cada sugerencia, cada queja, será vista por nosotros. Tú, sí, tú, si estás leyendo esto, ¿qué es lo que has aprendido realmente con todo esto?
+           Era reconocida como una ciudad en la cual un propio infierno encarnado se podría decir que era .. Graciosa forma de formularlo, puesto a la dimensión en la que únicamente podrías encontrarlos. El caos representado por su propia gente como por sus gobernantes es algo que nunca se ha desvanecido inclusive entre tantas generaciones, reconocido era que amaban las "Aves fuertes", cuales tuvieran una dieta estricta como para encargarse de los fallecidos entre peleas formadas ""amistosamente"" entre habitantes.
         </div>
 
-        
         <form id="cuervoForm" class="respuesta-box">
             <input type="text" id="cuervoInput" placeholder="Escribe la respuesta..." autocomplete="off">
-            <p class="hint">una sola palabra</p>
+            <p class="hint">Escribe la respuesta. . .</p>
+            <p id="contador">○ ○</p>
         </form>
         <p id="failMsg"></p>
 
         
-        <div id="fragmento">
+        <div id="fragmento" class="fragmento">
             <h3>TESTIMONIO RECUPERADO</h3>
-
             <p>Se supone que había salido a caminar por el bosque detrás de la casa y nunca volvió. Buscamos durante semanas. Toda la ciudad lo hizo. No encontraron ni una huella, ni alguna de sus plumas, nada. Al final lo declararon desaparecido y la gente empezó a hablar de que tal vez se había ido por su cuenta, luego de haber tenido conflictos con dicha Ave.</p>
-
             <p>No estaba enterada al completo de eso, solo estaba al tanto de que había pedido un favor para poder tener una vivienda digna y una vida económica estable en esta ciudad. Pero nunca me dijo en qué consistía dicho trato.</p>
-
             <p>Pero lejos de eso, me negaba a creer que estaba desaparecido. Pensaba lo peor. Pero ni siquiera con eso, algo no me daba dormir por las noches. ¿Estaba pagando algún karma? Yo escuchaba su voz desde afuera. Todas las noches desde que se fue, sin falta. Me llamaba por mi nombre, me pedía que abriera la puerta, me decía que tenía frío o que se había perdido entre los árboles y que había vuelto. Era exactamente su voz. El tono, la forma de arrastrar las palabras, hasta ese leve resfriado que siempre le daba en invierno. Pero cuando salía con la linterna y gritaba su nombre, no había nadie. Nunca había nadie.</p>
-
             <p>Una de esas noches la voz vino desde el patio trasero. Salí y entonces lo vi. Era un cuervo enorme, posado en la rama de uno de los árboles por donde caminó la última vez que lo vi. Me miró de lado y, sin moverse, empezó a hablar con la voz de él. Me pedía que le abriera, que no lo dejara solo y que ya no aguantaba más el frío.</p>
-
             <p>Lo que me dejó sin aire fue cuando repitió algo que solo él y yo sabíamos. Algo que él me había dicho en nuestros momentos más íntimos, más privados, algo que nadie más podía conocer. Pero el cuervo lo dijo con la misma entonación, con la misma pausa.</p>
-
             <p>Me quedé hecha hielo desde mi ventana. Mis manos temblaron hasta que, en un intento de desmayo, casi caí hacia el suelo, desviando mis ojos de aquella horrible escena. Quería llamar a la policía, terminar con todo. Pero algo me dijo que diera un último vistazo. Me arrepiento.</p>
-
             <p>El ave había desaparecido. En su lugar, solo había un cuerpo humanoide parado bajo el mismo árbol donde el ave posaba, mirando fijamente hacia mi ventana, con una sonrisa que transmitía cualquier cosa menos amabilidad. No había ni una pizca de humano en esa cosa. Con eso fue el colmo, caí desmayada segundos después de verlo, sintiendo por último el impacto de mi cráneo contra el duro suelo de mi cuarto.</p>
-
             <p>Cuando desperté era tarde, pero sentía mi cuerpo helado. Me sentía enferma. Ver, escuchar todo eso, sentir la mínima pizca de esperanza de que él estuviera vivo, se sintió como si me robaran parte de mi alma. No solo se llevó a él, se llevó parte de mi corazón.</p>
+            <div class="firma">— FIN DEL TESTIMONIO —</div>
+        </div>
 
+        
+        <div id="fragmento2" class="fragmento">
+            <h3>SEGUNDO TESTIMONIO RECUPERADO</h3>
+            <p>Un día cualquiera había sido ese día. Todos nos habíamos reunido en el coliseo de Ira. Estábamos todos contentos, gritando y apoyando al competidor por el que cada uno quería apostar. Eran dos jóvenes, uno mantenía una corona dorada y el otro simplemente notamos que tenía cuernos rojos como la sangre. Una luz nos había cegado en media pelea, no la entendíamos, puesto que ese color morado no era normal en el inframundo. Todos quedamos perplejos y casi cegados por un rato, y el hijo del gobernante Fleisch gritó que la pelea siguiera. Sus palabras fueron: ¿Se dejarán llevar por la confusión? Eso no es lo que siempre nos ha representado.</p>
+            <p>Todos estábamos embobados por la luz que nos cegó hace unos minutos, pero las palabras de aquel joven eran ley en esos instantes. La pelea forzosamente tuvo que continuar, aunque ambos jóvenes que peleaban aún permanecían embobados. Nadie lo notó, pero un ave permanecía pegada a la familia del gobernante. Nadie le dio importancia a ese detalle que solo yo pude comprender, y continuamos con nuestro abucheo, gritos de emoción y apuestas de riquezas por el ganador.</p>
+            <p>Habían pasado aproximadamente unos... 10 minutos, donde aquella pelea se acercaba a un final inminente. El de la corona dorada había derrotado al joven de cuernos sangrientos. Le clavaron una espada en el pecho, la sangre comenzó a caer y todos habíamos creído que el joven murió... Pero vimos cómo la espada, tras sacarla del torso penetrado del joven, sacaba un... ¿Corazón? Mientras que el joven simplemente parecía estar moribundo. Todos comenzaron a entrar en duda y algo de pánico.</p>
+            <p>Alcé la mirada desde mi lugar en el público, buscando el plumaje de aquel ave... Algo tenía que ver, tenía una mirada tan penetrante en aquellos dos luchadores y en mí. ¿Por qué me observaba? No sabía qué era lo que el ave quería, sus plumas habían cambiado de color una vez el caos se desató... Un grito se escuchó, como si fuera una persona siendo torturada, pero todos estaban bien. Nadie estaba en una pelea, exceptuando los dos en el centro del coliseo... ¿Era una señal divina de lo que seguía? ¿O era la señal de que vi algo que no debía?</p>
             <div class="firma">— FIN DEL TESTIMONIO —</div>
         </div>
 
@@ -92,98 +91,115 @@
         <p id="secretText">Revisa en otro momento</p>
     </div>
 
-    <div class="ghost-text-2">Solo es uno de los cinco</div>
-    <div class="ghost-text-3">texto eliminado</div>
-    <div class="morse-2" title="...">-.-. --- -. - .. -. ..- .-</div>
+    <div class="ghost-text-2">L</div>
+    <div class="ghost-text-3">H</div>
+    <div class="morse-2" title="...">K</div>
     
 
-    <script>
-        const form = document.getElementById('cuervoForm');
-        const input = document.getElementById('cuervoInput');
-        const failMsg = document.getElementById('failMsg');
-        const fragmento = document.getElementById('fragmento');
-        const btn = document.getElementById('secretBtn');
-        let intentos = 0;
+<script>
+    const form = document.getElementById('cuervoForm');
+    const input = document.getElementById('cuervoInput');
+    const failMsg = document.getElementById('failMsg');
+    const contador = document.getElementById('contador');
+    const btn = document.getElementById('secretBtn');
+    let intentos = 0;
+    const desbloqueados = { cuervo:false, hueso:false };
 
-        function normalizar(txt){
-            return txt.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    function normalizar(txt){
+        return txt.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    function glitch(){
+        document.body.classList.add('glitching');
+        setTimeout(()=>document.body.classList.remove('glitching'), 550);
+    }
+    function actualizar(){
+        const n = (desbloqueados.cuervo?1:0) + (desbloqueados.hueso?1:0);
+        contador.textContent = n === 0 ? '○ ○' : n === 1 ? '● ○' : '● ●';
+        if(n === 1){
+            input.placeholder = 'Texto eliminado';
+            failMsg.style.opacity = '1';
+            failMsg.textContent = 'todavía falta algo.';
         }
+        if(n === 2){
+            input.disabled = true;
+            input.value = '';
+            input.placeholder = 'Texto censurado';
+            failMsg.style.opacity = '0';
+            btn.style.display = 'block';
+        }
+    }
 
-        form.addEventListener('submit', function(e){
-            e.preventDefault();
-            const r = normalizar(input.value);
+    form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const r = normalizar(input.value);
 
-            if(r === 'cuervo'){
-                fragmento.style.display = 'block';
-                btn.style.display = 'block';
-                failMsg.style.opacity = '0';
-                document.body.classList.add('glitching');
-                setTimeout(()=>document.body.classList.remove('glitching'), 550);
-                fragmento.scrollIntoView({ behavior:'smooth', block:'start' });
-                input.disabled = true;
-                input.value = 'CUERVO';
+        if(r === 'cuervo' || r === 'hueso'){
+            if(desbloqueados[r]){
+                failMsg.style.opacity = '1';
+                failMsg.textContent = 'L.';
+                input.value = '';
                 return;
             }
-
-            intentos++;
-            input.classList.add('error');
-            setTimeout(()=>input.classList.remove('error'), 400);
-            failMsg.style.opacity = '1';
-            if(r === 'buho' || r === 'búho') failMsg.textContent = 'Lindo. Pero no es él.';
-            else if(r === 'gorrion') failMsg.textContent = '¿?.';
-            else if(r === 'paloma') failMsg.textContent = 'No????.';
-            else if(intentos >= 3) failMsg.textContent = '¿Tengo que repetirlo?';
-            else failMsg.textContent = 'Intenta de nuevo.';
+            desbloqueados[r] = true;
+            const el = document.getElementById(r === 'cuervo' ? 'fragmento' : 'fragmento2');
+            el.style.display = 'block';
+            glitch();
             input.value = '';
-        });
+            actualizar();
+            setTimeout(()=>el.scrollIntoView({ behavior:'smooth', block:'start' }), 150);
+            return;
+        }
 
-        
-        let clicks = 0;
-        btn.addEventListener('click', () => {
-            clicks++;
-            const t = document.getElementById('secretText');
-            t.style.opacity = '1';
-            document.body.classList.add('glitching');
-            setTimeout(()=>{
-                document.body.classList.remove('glitching');
-                window.location.href = 'pagina3.html';
-            }, 900);
-        });
+        intentos++;
+        input.classList.add('error');
+        setTimeout(()=>input.classList.remove('error'), 400);
+        failMsg.style.opacity = '1';
+        if(r === 'corazones') failMsg.textContent = 'inicio.';
+        else if(r === 'ciudad') failMsg.textContent = 'caida.';
+        else if(r === 'culpable') failMsg.textContent = 'desconocido.';
+        else if(r === 'primera') failMsg.textContent = 'en caer.';
+        else if(intentos >= 3) failMsg.textContent = 'No mires más de lo que te permitan.';
+        else failMsg.textContent = 'Esa no es. Intenta de nuevo.';
+        input.value = '';
+    });
 
-        
-        setInterval(() => {
-            if (Math.random() > 0.55) {
-                document.body.classList.add('glitching');
-                setTimeout(() => document.body.classList.remove('glitching'), 550);
-            }
-        }, 4000);
+    btn.addEventListener('click', () => {
+        const t = document.getElementById('secretText');
+        t.style.opacity = '1';
+        glitch();
+        setTimeout(()=>{ window.location.href = 'pagina3.html'; }, 900);
+    });
 
-        
-        let audioStarted = false;
-        document.addEventListener('click', () => {
-            if (audioStarted) return;
-            audioStarted = true;
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            function chirp() {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                const now = ctx.currentTime;
-                const base = 2800 + Math.random() * 1200;
-                osc.frequency.setValueAtTime(base, now);
-                osc.frequency.exponentialRampToValueAtTime(base * 1.4, now + 0.08);
-                osc.frequency.exponentialRampToValueAtTime(base * 0.9, now + 0.16);
-                gain.gain.setValueAtTime(0, now);
-                gain.gain.linearRampToValueAtTime(0.015, now + 0.03);
-                gain.gain.linearRampToValueAtTime(0, now + 0.18);
-                osc.connect(gain).connect(ctx.destination);
-                osc.start(now); osc.stop(now + 0.2);
-                setTimeout(chirp, 1800 + Math.random() * 4500);
-            }
-            chirp();
-        });
+    setInterval(() => {
+        if (Math.random() > 0.55) glitch();
+    }, 4000);
 
-        console.log('%c¿Cuantos hibridos pueden contar?.', 'color:red; font-size:14px');
-    </script>
+    let audioStarted = false;
+    document.addEventListener('click', () => {
+        if (audioStarted) return;
+        audioStarted = true;
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        function chirp() {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            const now = ctx.currentTime;
+            const base = 2800 + Math.random() * 1200;
+            osc.frequency.setValueAtTime(base, now);
+            osc.frequency.exponentialRampToValueAtTime(base * 1.4, now + 0.08);
+            osc.frequency.exponentialRampToValueAtTime(base * 0.9, now + 0.16);
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.015, now + 0.03);
+            gain.gain.linearRampToValueAtTime(0, now + 0.18);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.2);
+            setTimeout(chirp, 1800 + Math.random() * 4500);
+        }
+        chirp();
+    });
+
+    console.log('%cEstan a tiempo de irse.', 'color:red; font-size:14px');
+    console.log('%cSi los escojen es por algo.', 'color:#660000; font-size:12px');
+</script>
 </body>
 </html>
